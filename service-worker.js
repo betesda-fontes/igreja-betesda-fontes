@@ -6,7 +6,7 @@
    - Imagens e ícones continuam em cache para o PWA funcionar melhor offline.
    ============================================================ */
 
-const CACHE_VERSION = '20260706-eventos-expirados-v30';
+const CACHE_VERSION = '20260904-auth-v31';
 const CACHE_NAME = `betesda-fontes-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [

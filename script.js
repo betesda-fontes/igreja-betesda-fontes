@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 import {
   getFirestore,
   doc,
@@ -27,6 +28,7 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 const db = getFirestore(firebaseApp);
+const auth = getAuth(firebaseApp);
 
 // Ativa cache offline do Firestore quando o navegador permitir.
 // Em alguns navegadores/abas simultâneas ele pode recusar; nesse caso o app continua funcionando online.
@@ -261,6 +263,11 @@ function refreshAfterCloudUpdate(){
 async function startCloudSync(){
   if(unsubscribeCloud) return;
   try{
+    // Autenticação técnica em segundo plano: mantém o login visual
+    // do sistema (nome + senha) sem exigir e-mail do usuário.
+    if(!auth.currentUser){
+      await signInAnonymously(auth);
+    }
     const snap=await getDoc(cloudDoc);
     cloudLoaded=true;
     if(snap.exists()){
